@@ -1,0 +1,15 @@
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\bin\Debug\net472\Resources\ima_queso.gif
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\bin\Debug\net472\Resources\Laberinto1.jpg
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\bin\Debug\net472\Resources\picWalker.gif
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\bin\Debug\net472\Resources\raton perez.jpg
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\bin\Debug\net472\Resources\raton.jpg
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\bin\Debug\net472\WinAppLaberynth.exe.config
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\bin\Debug\net472\WinAppLaberynth.exe
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\bin\Debug\net472\WinAppLaberynth.pdb
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\obj\Debug\net472\WinAppLaberynth.vbproj.AssemblyReference.cache
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\obj\Debug\net472\WinAppLaberynth.GeneratedMSBuildEditorConfig.editorconfig
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\obj\Debug\net472\WinAppLaberynth.AssemblyInfoInputs.cache
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\obj\Debug\net472\WinAppLaberynth.AssemblyInfo.vb
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\obj\Debug\net472\WinAppLaberynth.vbproj.CoreCompileInputs.cache
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\obj\Debug\net472\WinAppLaberynth.exe
+D:\ESPE\Videojuegos\Deber_Laberinto\Laberinto con IA Optimizado\LaberintoIA_VBNet\WinAppLaberynth\obj\Debug\net472\WinAppLaberynth.pdb
