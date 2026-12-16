@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace></RootNamespace>
+    <AssemblyName>WinAppLaberynth</AssemblyName>
+    <MyType>Empty</MyType>
+    <StartupObject>WinAppLaberynth.Program</StartupObject>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionStrict>On</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <OptionCompare>Binary</OptionCompare>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Product>Laberinto con IA - Regla de la Mano Izquierda</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Speech" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="frmMenu.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="frmMenu.Designer.vb">
+      <DependentUpon>frmMenu.vb</DependentUpon>
+    </Compile>
+    <Compile Update="frmBeginnerManual.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="frmBeginnerManual.Designer.vb">
+      <DependentUpon>frmBeginnerManual.vb</DependentUpon>
+    </Compile>
+    <Compile Update="frmBeginnerAutomaticLeft.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="frmBeginnerAutomaticLeft.Designer.vb">
+      <DependentUpon>frmBeginnerAutomaticLeft.vb</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Resources\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
