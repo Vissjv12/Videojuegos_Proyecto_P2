@@ -62,6 +62,7 @@ Public Class FrmLabyrinth
     End Sub
 
     Private Sub OnSpeechRecognized(sender As Object, e As SpeechRecognizedEventArgs)
+        If Not IsHandleCreated OrElse IsDisposed Then Return
         If e.Result Is Nothing OrElse e.Result.Confidence < 0.55F Then Return
         If Not IsHandleCreated OrElse IsDisposed Then Return
         Dim command = e.Result.Text.ToLowerInvariant()
