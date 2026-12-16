@@ -1,5 +1,7 @@
 Imports System
 Imports System.Windows.Forms
+Imports System.Speech.Recognition
+Imports System.Globalization
 
 Module Program
     <STAThread>
@@ -15,6 +17,8 @@ Public Class FrmLabyrinth
     Private ReadOnly walker As New Walker()
     Private ReadOnly board As New TableLayoutPanel()
     Private ReadOnly status As New Label()
+    Private recognition As SpeechRecognitionEngine
+    Private ReadOnly speechChoices As New Choices()
 
     Public Sub New()
         Text = "Laberinto con Speech Recognition - Visual Basic"
@@ -36,6 +40,42 @@ Public Class FrmLabyrinth
         Controls.Add(board) : Controls.Add(status)
         AddHandler KeyDown, AddressOf OnKeyDown
         DrawMaze()
+        StartSpeech()
+        AddHandler FormClosed, AddressOf OnFormClosed
+    End Sub
+
+    Private Sub StartSpeech()
+        Try
+            speechChoices.Add(New String() {"right", "left", "up", "down"})
+            recognition = New SpeechRecognitionEngine(New CultureInfo("en-US"))
+            Dim grammar = New Grammar(New GrammarBuilder(speechChoices))
+            recognition.LoadGrammar(grammar)
+            AddHandler recognition.SpeechRecognized, AddressOf OnSpeechRecognized
+            recognition.SetInputToDefaultAudioDevice()
+            recognition.RecognizeAsync(RecognizeMode.Multiple)
+            status.Text = "Voz activa. Diga: right, left, up o down"
+        Catch ex As Exception
+            status.Text = "Voz no disponible; use las flechas."
+        End Try
+    End Sub
+
+    Private Sub OnSpeechRecognized(sender As Object, e As SpeechRecognizedEventArgs)
+        If e.Result Is Nothing OrElse e.Result.Confidence < 0.55F Then Return
+        Dim command = e.Result.Text.ToLowerInvariant()
+        BeginInvoke(New Action(Sub() ExecuteCommand(command)))
+    End Sub
+
+    Private Sub ExecuteCommand(command As String)
+        If walker.mMatrix(walker.mRow, walker.mColumn) = 3 Then Return
+        If walker.Move(command) Then
+            status.Text = "Comando reconocido: " & command
+            DrawMaze()
+            If walker.mMatrix(walker.mRow, walker.mColumn) = 3 Then
+                MessageBox.Show("Felicitaciones, buen trabajo.", "Mensaje de control")
+            End If
+        Else
+            status.Text = "Movimiento bloqueado: " & command
+        End If
     End Sub
 
     Private Sub DrawMaze()
@@ -61,10 +101,16 @@ Public Class FrmLabyrinth
             Case Keys.Up : direction = "up"
             Case Keys.Down : direction = "down"
         End Select
-        If direction = "" Then Return
-        If walker.Move(direction) Then
-            DrawMaze()
-            If walker.mMatrix(walker.mRow, walker.mColumn) = 3 Then MessageBox.Show("Felicitaciones, buen trabajo.")
+        If direction <> "" Then ExecuteCommand(direction)
+    End Sub
+
+    Private Sub OnFormClosed(sender As Object, e As FormClosedEventArgs)
+        If recognition IsNot Nothing Then
+            Try
+                recognition.RecognizeAsyncCancel()
+                recognition.Dispose()
+            Catch
+            End Try
         End If
     End Sub
 End Class
