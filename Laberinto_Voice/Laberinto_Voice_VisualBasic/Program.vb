@@ -46,21 +46,24 @@ Public Class FrmLabyrinth
 
     Private Sub StartSpeech()
         Try
+            Dim culture = New CultureInfo("en-US")
             speechChoices.Add(New String() {"right", "left", "up", "down"})
-            recognition = New SpeechRecognitionEngine(New CultureInfo("en-US"))
-            Dim grammar = New Grammar(New GrammarBuilder(speechChoices))
+            recognition = New SpeechRecognitionEngine(culture)
+            Dim builder = New GrammarBuilder(speechChoices) With {.Culture = culture}
+            Dim grammar = New Grammar(builder)
             recognition.LoadGrammar(grammar)
             AddHandler recognition.SpeechRecognized, AddressOf OnSpeechRecognized
             recognition.SetInputToDefaultAudioDevice()
             recognition.RecognizeAsync(RecognizeMode.Multiple)
             status.Text = "Voz activa. Diga: right, left, up o down"
         Catch ex As Exception
-            status.Text = "Voz no disponible; use las flechas."
+            status.Text = "Voz no disponible (" & ex.Message & "); use las flechas."
         End Try
     End Sub
 
     Private Sub OnSpeechRecognized(sender As Object, e As SpeechRecognizedEventArgs)
         If e.Result Is Nothing OrElse e.Result.Confidence < 0.55F Then Return
+        If Not IsHandleCreated OrElse IsDisposed Then Return
         Dim command = e.Result.Text.ToLowerInvariant()
         BeginInvoke(New Action(Sub() ExecuteCommand(command)))
     End Sub
